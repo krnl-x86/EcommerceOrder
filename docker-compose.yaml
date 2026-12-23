@@ -1,13 +1,13 @@
 services:
   activemq:
-    image: rmohr/activemq
+    image: apache/activemq-classic:6.1.8
     container_name: activemq
     ports:
       - "61616:61616"
       - "8161:8161"
     environment:
-      ACTIVEMQ_ADMIN_LOGIN: admin
-      ACTIVEMQ_ADMIN_PASSWORD: admin
+      ACTIVEMQ_CONNECTION_USER: admin
+      ACTIVEMQ_CONNECTION_PASSWORD: admin
 
   pedidos-service:
     build:
@@ -17,7 +17,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SPRING_ACTIVEMQ_BROKER-URL=tcp://activemq:61616
+      - SPRING_ACTIVEMQ_BROKER_URL=tcp://activemq:61616
     depends_on:
       - activemq
 
@@ -29,7 +29,7 @@ services:
     ports:
       - "8081:8081"
     environment:
-      - SPRING_ACTIVEMQ_BROKER-URL=tcp://activemq:61616
+      - SPRING_ACTIVEMQ_BROKER_URL=tcp://activemq:61616
     depends_on:
       - activemq
 
@@ -41,6 +41,6 @@ services:
     ports:
       - "8082:8082"
     environment:
-      - SPRING_ACTIVEMQ_BROKER-URL=tcp://activemq:61616
+      - SPRING_ACTIVEMQ_BROKER_URL=tcp://activemq:61616
     depends_on:
       - activemq
