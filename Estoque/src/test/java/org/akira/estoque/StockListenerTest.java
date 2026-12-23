@@ -29,7 +29,7 @@ public class StockListenerTest {
         // Chama o método de processar pedido
         stockListener.onNewOrder(order);
 
-        // Verifica se o pedido foi enviado para a fila "order-validated"
+        // Verifica se o pedido foi enviado para a fila "orders-confirmed"
         verify(jmsTemplate, times(1)).convertAndSend("orders-confirmed", order);
     }
 
@@ -44,7 +44,7 @@ public class StockListenerTest {
         // Chama o método de processar pedido
         stockListener.onNewOrder(order);
 
-        // Verifica se o pedido foi enviado para a fila "order-validated"
+        // Verifica se o pedido não foi enviado para a fila "orders-confirmed"
         verify(jmsTemplate, never()).convertAndSend("orders-confirmed", order);
     }
 }
